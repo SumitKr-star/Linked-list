@@ -409,4 +409,562 @@ int main()
 ```
 <br>
 
-# 
+# Binary Search Tree (BST).
+## (a) – Insert an element x.
+```
+
+#include <iostream>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* left;
+    node* right;
+};
+
+node* insert(node* root, int x)
+{
+    if (root == NULL)
+    {
+        node* temp = new node();
+        temp->data = x;
+        temp->left = NULL;
+        temp->right = NULL;
+        return temp;
+    }
+
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+void inorder(node* root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main()
+{
+    node* root = NULL;
+    int n, x;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter value: ";
+        cin >> x;
+        root = insert(root, x);
+    }
+
+    cout << "Inorder: ";
+    inorder(root);
+
+    return 0;
+}
+```
+<br>
+
+## (b) - Delete an element x.
+```
+
+#include <iostream>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* left;
+    node* right;
+};
+
+node* insert(node* root, int x)
+{
+    if (root == NULL)
+    {
+        node* temp = new node();
+        temp->data = x;
+        temp->left = NULL;
+        temp->right = NULL;
+        return temp;
+    }
+
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+node* minimum(node* root)
+{
+    while (root->left != NULL)
+        root = root->left;
+
+    return root;
+}
+
+node* deleteNode(node* root, int x)
+{
+    if (root == NULL)
+        return NULL;
+
+    if (x < root->data)
+        root->left = deleteNode(root->left, x);
+
+    else if (x > root->data)
+        root->right = deleteNode(root->right, x);
+
+    else
+    {
+        if (root->left == NULL)
+        {
+            node* temp = root->right;
+            delete root;
+            return temp;
+        }
+
+        else if (root->right == NULL)
+        {
+            node* temp = root->left;
+            delete root;
+            return temp;
+        }
+
+        node* temp = minimum(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right, temp->data);
+    }
+
+    return root;
+}
+
+void inorder(node* root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main()
+{
+    node* root = NULL;
+    int n, x;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter value: ";
+        cin >> x;
+        root = insert(root, x);
+    }
+
+    cout << "Enter value to delete: ";
+    cin >> x;
+
+    root = deleteNode(root, x);
+
+    cout << "After deletion: ";
+    inorder(root);
+
+    return 0;
+}
+```
+<br>
+
+## (c) – Search x, change value to y and place at correct position.
+```
+
+#include <iostream>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* left;
+    node* right;
+};
+
+node* insert(node* root, int x)
+{
+    if (root == NULL)
+    {
+        node* temp = new node();
+        temp->data = x;
+        temp->left = NULL;
+        temp->right = NULL;
+        return temp;
+    }
+
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+node* minimum(node* root)
+{
+    while (root->left != NULL)
+        root = root->left;
+
+    return root;
+}
+
+node* deleteNode(node* root, int x)
+{
+    if (root == NULL)
+        return NULL;
+
+    if (x < root->data)
+        root->left = deleteNode(root->left, x);
+    else if (x > root->data)
+        root->right = deleteNode(root->right, x);
+    else
+    {
+        if (root->left == NULL)
+        {
+            node* temp = root->right;
+            delete root;
+            return temp;
+        }
+        else if (root->right == NULL)
+        {
+            node* temp = root->left;
+            delete root;
+            return temp;
+        }
+
+        node* temp = minimum(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right, temp->data);
+    }
+
+    return root;
+}
+
+bool search(node* root, int x)
+{
+    if (root == NULL)
+        return false;
+
+    if (root->data == x)
+        return true;
+
+    if (x < root->data)
+        return search(root->left, x);
+
+    return search(root->right, x);
+}
+
+void inorder(node* root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+int main()
+{
+    node* root = NULL;
+    int n, x, y;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter value: ";
+        cin >> x;
+        root = insert(root, x);
+    }
+
+    cout << "Enter value to search: ";
+    cin >> x;
+
+    if (search(root, x))
+    {
+        cout << "Enter new value: ";
+        cin >> y;
+
+        if (search(root, y) && y != x)
+            cout << "New value already exists";
+        else
+        {
+            root = deleteNode(root, x);
+            root = insert(root, y);
+            cout << "Value changed successfully";
+        }
+    }
+    else
+    {
+        cout << "Element not found";
+    }
+
+    cout << "\nInorder: ";
+    inorder(root);
+
+    return 0;
+}
+```
+<br>
+
+## (d) – Preorder, Inorder and Postorder.
+```
+
+#include <iostream>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* left;
+    node* right;
+};
+
+node* insert(node* root, int x)
+{
+    if (root == NULL)
+    {
+        node* temp = new node();
+        temp->data = x;
+        temp->left = NULL;
+        temp->right = NULL;
+        return temp;
+    }
+
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+void preorder(node* root)
+{
+    if (root != NULL)
+    {
+        cout << root->data << " ";
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+void inorder(node* root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        cout << root->data << " ";
+        inorder(root->right);
+    }
+}
+
+void postorder(node* root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        cout << root->data << " ";
+    }
+}
+
+int main()
+{
+    node* root = NULL;
+    int n, x;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter value: ";
+        cin >> x;
+        root = insert(root, x);
+    }
+
+    cout << "\nPreorder: ";
+    preorder(root);
+
+    cout << "\nInorder: ";
+    inorder(root);
+
+    cout << "\nPostorder: ";
+    postorder(root);
+
+    return 0;
+}
+```
+<br>
+
+## (e) – Level-by-Level Traversal.
+```
+
+#include <iostream>
+#include <queue>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* left;
+    node* right;
+};
+
+node* insert(node* root, int x)
+{
+    if (root == NULL)
+    {
+        node* temp = new node();
+        temp->data = x;
+        temp->left = NULL;
+        temp->right = NULL;
+        return temp;
+    }
+
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+void levelOrder(node* root)
+{
+    if (root == NULL)
+        return;
+
+    queue<node*> q;
+    q.push(root);
+
+    while (!q.empty())
+    {
+        node* temp = q.front();
+        q.pop();
+
+        cout << temp->data << " ";
+
+        if (temp->left != NULL)
+            q.push(temp->left);
+
+        if (temp->right != NULL)
+            q.push(temp->right);
+    }
+}
+
+int main()
+{
+    node* root = NULL;
+    int n, x;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter value: ";
+        cin >> x;
+        root = insert(root, x);
+    }
+
+    cout << "Level Order Traversal: ";
+    levelOrder(root);
+
+    return 0;
+}
+```
+<br>
+
+## (f) – Find Height of BST.
+```
+
+#include <iostream>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* left;
+    node* right;
+};
+
+node* insert(node* root, int x)
+{
+    if (root == NULL)
+    {
+        node* temp = new node();
+        temp->data = x;
+        temp->left = NULL;
+        temp->right = NULL;
+        return temp;
+    }
+
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+
+    return root;
+}
+
+int height(node* root)
+{
+    if (root == NULL)
+        return 0;
+
+    int leftHeight = height(root->left);
+    int rightHeight = height(root->right);
+
+    if (leftHeight > rightHeight)
+        return leftHeight + 1;
+    else
+        return rightHeight + 1;
+}
+
+int main()
+{
+    node* root = NULL;
+    int n, x;
+
+    cout << "Enter number of nodes: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter value: ";
+        cin >> x;
+        root = insert(root, x);
+    }
+
+    cout << "Height of BST: " << height(root);
+
+    return 0;
+}
+```
+<br>
+
+--END--
