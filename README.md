@@ -296,4 +296,117 @@ int main()
 # Queue Using Circular Linked list.
 ```
 
+#include <iostream>
+using namespace std;
+
+struct node
+{
+    int data;
+    node* next;
+};
+
+int main()
+{
+    node* rear = NULL;
+    int choice, x;
+
+    while (true)
+    {
+        cout << "\n1. Enqueue";
+        cout << "\n2. Dequeue";
+        cout << "\n3. Display";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+            {
+                cout << "Enter value: ";
+                cin >> x;
+
+                node* temp = new node();
+                temp->data = x;
+
+                if (rear == NULL)
+                {
+                    rear = temp;
+                    rear->next = rear;
+                }
+                else
+                {
+                    temp->next = rear->next;
+                    rear->next = temp;
+                    rear = temp;
+                }
+
+                cout << "Element inserted";
+                break;
+            }
+
+            case 2:
+            {
+                if (rear == NULL)
+                {
+                    cout << "Queue is Empty";
+                }
+                else
+                {
+                    node* front = rear->next;
+
+                    cout << "Deleted element: " << front->data;
+
+                    if (front == rear)
+                    {
+                        rear = NULL;
+                    }
+                    else
+                    {
+                        rear->next = front->next;
+                    }
+
+                    delete front;
+                }
+
+                break;
+            }
+
+            case 3:
+            {
+                if (rear == NULL)
+                {
+                    cout << "Queue is Empty";
+                }
+                else
+                {
+                    node* temp = rear->next;
+
+                    cout << "Queue: ";
+
+                    do
+                    {
+                        cout << temp->data << " ";
+                        temp = temp->next;
+                    }
+                    while (temp != rear->next);
+                }
+
+                break;
+            }
+
+            case 4:
+                return 0;
+
+            default:
+                cout << "Invalid Choice";
+        }
+    }
+
+    return 0;
+}
 ```
+<br>
+
+# 
